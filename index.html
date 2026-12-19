@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intel Learn — Devenir analyste OSINT, GEOINT & OPSEC</title>
+  <meta name="description" content="Parcours complet pour apprendre l'OSINT, la GEOINT et l'OPSEC du niveau débutant au niveau professionnel : cours détaillés, cas pratiques corrigés, catalogue d'outils, lexique et exercices.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IntelLearn">
+  <meta property="og:title" content="IntelLearn — Apprends le renseignement par la pratique">
+  <meta property="og:description" content="Parcours guidé OSINT, GEOINT, OPSEC, SOCMINT et ingénierie sociale : 57 leçons, 28 cas pratiques, 269 questions, 82 outils et un lexique — du débutant au niveau professionnel.">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IntelLearn — Apprends le renseignement par la pratique">
+  <meta name="twitter:description" content="Parcours guidé OSINT, GEOINT et OPSEC : cours, cas pratiques, QCM, outils et lexique, avec profil public de progression.">
+  <meta name="twitter:image" content="assets/og.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2.1">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb"></span>
+    <span class="orb"></span>
+    <span class="orb"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" id="brandHome">
+        <span class="brand-mark">IL</span>
+        <span class="brand-text">Intel<span class="brand-dim">Learn</span></span>
+      </a>
+      <div class="header-right">
+        <div class="header-controls">
+          <button class="btn btn-ghost btn-small icon-btn" id="themeToggleBtn" type="button" title="Changer de thème (clair/sombre)">☀️/🌙</button>
+          <button class="btn btn-ghost btn-small" id="langToggleBtn" type="button" title="Changer de langue (FR/EN)">EN</button>
+          <button class="btn btn-ghost btn-small hidden header-action" id="dailyReviewBtn" type="button" title="Lancer la révision du jour" aria-haspopup="dialog">⚡ Révision <span class="header-action-count hidden" id="dailyReviewCount">0</span></button>
+          <button class="btn btn-ghost btn-small hidden header-action" id="changelogBtn" type="button" title="Voir les nouveautés" aria-haspopup="dialog">✨ Nouveautés<span class="changelog-dot hidden" id="changelogDot" aria-hidden="true"></span></button>
+        </div>
+        
+        <nav class="header-nav hidden" id="headerNav" aria-label="Navigation principale">
+          <button class="nav-link" type="button" data-nav-tab="cours">Catalogue</button>
+          <button class="nav-link" type="button" data-nav-tab="pratique">Pratique</button>
+          <button class="nav-link" type="button" data-nav-tab="exercices">Exercices</button>
+          <button class="nav-link" type="button" data-nav-tab="outils">Outils</button>
+          <button class="nav-link" type="button" data-nav-tab="lexique">Lexique</button>
+          <button class="nav-link" type="button" data-nav-tab="scripts">Scripts & Mémos</button>
+          <button class="nav-link" type="button" data-nav-tab="progression">Progression</button>
+          <button class="nav-link" type="button" data-nav-tab="boutique">Grades</button>
+          <button class="nav-link" type="button" data-nav-tab="profil">Profil</button>
+        </nav>
+        <div class="user-area hidden" id="userArea">
+          <button class="user-chip" id="userProfileBtn" type="button" title="Ouvrir mon profil">
+            <img id="userAvatarMini" class="user-chip-avatar hidden" alt="" width="26" height="26">
+            <span class="user-badge" id="userBadge"></span>
+          </button>
+          <button class="btn btn-ghost btn-small" id="logoutBtn" type="button">Déconnexion</button>
+        </div>
+        <a class="nav-link nav-link-external" href="https://brachebin.vercel.app" target="_blank" rel="noopener noreferrer" title="Catalogue et ressources complémentaires BreacheBin">BreacheBin <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent" tabindex="-1">
+    <!-- AUTH -->
+    <section class="panel auth-panel" id="authPanel">
+      <div class="auth-layout">
+        <div class="auth-copy">
+          <p class="eyebrow" id="authEyebrow">Espace personnel</p>
+          <h1 id="authTitle">Connexion</h1>
+          <p class="hero-lead" id="authLead">
+            Connecte-toi pour accéder aux exercices et <strong>sauvegarder ta progression</strong>
+            sur cet appareil.
+          </p>
+          <ul class="auth-points">
+            <li><span class="point-dot"></span><span id="authPoint1">Progression sauvegardée en local</span></li>
+            <li><span class="point-dot"></span><span id="authPoint2">Modes entraînement & examen</span></li>
+            <li><span class="point-dot"></span><span id="authPoint3">OSINT / GEOINT / OPSEC — du débutant à l'expert</span></li>
+          </ul>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-card-head">
+            <p class="panel-kicker" id="authCardKicker">Accès</p>
+            <h2 id="authCardTitle">Ton compte local</h2>
+            <p class="auth-sub" id="authCardSub">Aucun serveur : tes données restent dans ton navigateur.</p>
+          </div>
+
+          <form id="loginForm" class="auth-form" autocomplete="off">
+            <label class="field">
+              <span class="field-label" id="usernameLabelText">Nom d'utilisateur</span>
+              <input id="usernameInput" class="input" type="text" name="username" placeholder="ex: analyste01" minlength="2" maxlength="24" required>
+            </label>
+            <label class="field">
+              <span class="field-label" id="passwordLabelText">Mot de passe</span>
+              <input id="passwordInput" class="input" type="password" name="password" placeholder="Mot de passe local" minlength="4" required>
+            </label>
+            <p class="auth-error" id="authError" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">Se connecter</button>
+          </form>
+          <p class="auth-hint" id="firstVisitNote">Première visite ? Le compte est créé automatiquement avec ces identifiants.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <div id="appContent" class="hidden">
+      <section class="hero hero-home">
+        <p class="eyebrow">Parcours complet — débutant → pro</p>
+        <h1>Apprends le renseignement<br><span class="hero-accent">par la pratique.</span></h1>
+        <p class="hero-lead">
+          Un parcours guidé en <strong>OSINT</strong>, <strong>GEOINT</strong> et <strong>OPSEC</strong> :
+          cours détaillés, cas pratiques corrigés, catalogue d'outils, lexique et exercices.
+          Commence sans aucune base et progresse jusqu'aux méthodes professionnelles.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary hidden" type="button" id="heroContinueBtn">Continuer</button>
+          <button class="btn btn-secondary" type="button" id="heroStartBtn">Lancer un exercice</button>
+          <button class="btn btn-ghost" type="button" id="heroCoursesBtn">Explorer le catalogue</button>
+          <button class="btn btn-ghost" type="button" id="heroPathsBtn">Parcours guidés</button>
+          <button class="btn btn-ghost" type="button" id="placementBtn">Test de niveau (2 min)</button>
+        </div>
+        <div class="legal-banner" role="note">
+          <span class="legal-badge">Cadre légal &amp; éthique</span>
+          <p>Les méthodes présentées s'appliquent uniquement à des sources publiques ou avec une autorisation explicite. Pas de doxxing, de harcèlement, d'intrusion ni d'usage d'identifiants d'autrui. En cas de doute, vérifie la loi applicable et documente tes sources.</p>
+        </div>
+
+        <p class="field-hint content-lang-note hidden" id="contentLangNote" role="status"></p>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-value" id="heroStatQuestions">0</span>
+            <span class="hero-stat-label">questions</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value" id="heroStatLessons">0</span>
+            <span class="hero-stat-label">leçons</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value" id="heroStatCases">0</span>
+            <span class="hero-stat-label">cas pratiques</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value" id="heroStatTools">0</span>
+            <span class="hero-stat-label">outils référencés</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category modules -->
+      <nav class="main-tabs" aria-label="Sections" role="tablist">
+        <button class="tab-btn active" id="tab-cours-tab" type="button" role="tab" aria-selected="true" aria-controls="tab-cours" data-tab="cours">Catalogue</button>
+        <button class="tab-btn" id="tab-pratique-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-pratique" data-tab="pratique">Pratique</button>
+        <button class="tab-btn" id="tab-exercices-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-exercices" data-tab="exercices">Exercices</button>
+        <button class="tab-btn" id="tab-outils-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-outils" data-tab="outils">Outils</button>
+        <button class="tab-btn" id="tab-lexique-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-lexique" data-tab="lexique">Lexique</button>
+        <button class="tab-btn" id="tab-progression-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-progression" data-tab="progression">Progression</button>
+        <button class="tab-btn" id="tab-profil-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-profil" data-tab="profil">Profil</button>
+        <button class="tab-btn" id="tab-boutique-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-boutique" data-tab="boutique">Grades</button>
+      </nav>
+      <button class="btn btn-ghost btn-small global-search-open" type="button" id="globalSearchBtn" aria-haspopup="dialog">
+        <span aria-hidden="true">⌕</span> Recherche globale <kbd>Ctrl+K</kbd>
+      </button>
+
+      <!-- COURSES -->
+      <section class="tab-panel" id="tab-cours" role="tabpanel" aria-labelledby="tab-cours-tab">
+        <section class="panel paths-panel" id="pathsPanel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker" id="pathsKicker">Itinéraires</p>
+              <h2 id="pathsTitle">Parcours guidés</h2>
+            </div>
+            <p class="section-sub" id="pathsSub">Une suite d'étapes ordonnées : leçons → cas pratiques → QCM. Ta progression est suivie étape par étape.</p>
+          </div>
+          <div id="pathsList" class="paths-list"><!-- injected by JS --></div>
+        </section>
+
+        <section class="modules-section">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Catalogue</p>
+              <h2>Choisis un domaine</h2>
+            </div>
+            <p class="section-sub">Chaque module regroupe le cours, les notions clés et des exercices adaptés.</p>
+          </div>
+
+          <div class="module-grid" id="courseModuleGrid">
+            <button class="module-card active" type="button" data-course-domain="all">
+              <div class="module-top">
+                <span class="module-icon">◈</span>
+                <span class="module-count" id="course-count-all">0</span>
+              </div>
+              <h3 class="module-title">TOUT</h3>
+              <p class="module-desc">Tous les modules et leçons</p>
+              <span class="module-meta-line" id="course-meta-all">Catalogue complet</span>
+              <span class="module-arrow">→</span>
+            </button>
+
+            <button class="module-card" type="button" data-course-domain="OSINT">
+              <div class="module-top">
+                <span class="module-icon">◎</span>
+                <span class="module-count" id="course-count-osint">0</span>
+              </div>
+              <h3 class="module-title">OSINT</h3>
+              <p class="module-desc">Sources ouvertes, recherche, vérification</p>
+              <span class="module-meta-line" id="course-meta-osint">Cours + exercices</span>
+              <span class="module-arrow">→</span>
+            </button>
+
+            <button class="module-card" type="button" data-course-domain="GEOINT">
+              <div class="module-top">
+                <span class="module-icon">◉</span>
+                <span class="module-count" id="course-count-geoint">0</span>
+              </div>
+              <h3 class="module-title">GEOINT</h3>
+              <p class="module-desc">Géolocalisation, imagerie, recoupement</p>
+              <span class="module-meta-line" id="course-meta-geoint">Cours + exercices</span>
+              <span class="module-arrow">→</span>
+            </button>
+
+            <button class="module-card" type="button" data-course-domain="OPSEC">
+              <div class="module-top">
+                <span class="module-icon">◐</span>
+                <span class="module-count" id="course-count-opsec">0</span>
+              </div>
+              <h3 class="module-title">OPSEC</h3>
+              <p class="module-desc">Sécurité opérationnelle, anonymat, hygiène</p>
+              <span class="module-meta-line" id="course-meta-opsec">Cours + exercices</span>
+              <span class="module-arrow">→</span>
+            </button>
+
+            <button class="module-card" type="button" data-course-domain="SOCMINT">
+              <div class="module-top">
+                <span class="module-icon">💬</span>
+                <span class="module-count" id="course-count-socmint">0</span>
+              </div>
+              <h3 class="module-title">SOCMINT</h3>
+              <p class="module-desc">Réseaux sociaux, footprints, pseudos</p>
+              <span class="module-tier-line" data-tier-line="SOCMINT">🔒 VIP · débloquer le module</span>
+              <span class="module-arrow">→</span>
+            </button>
+
+            <button class="module-card" type="button" data-course-domain="SOCIAL">
+              <div class="module-top">
+                <span class="module-icon">🎭</span>
+                <span class="module-count" id="course-count-social">0</span>
+              </div>
+              <h3 class="module-title">SOCIAL</h3>
+              <p class="module-desc">Ingénierie sociale, pretexting, phishing</p>
+              <span class="module-tier-line" data-tier-line="SOCIAL">🔒 Criminal · débloquer le module</span>
+              <span class="module-arrow">→</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="catalog-search">
+          <label class="search-box" for="courseSearch">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="courseSearch" class="input search-input" type="search" placeholder="Rechercher une leçon, un outil, une notion (ex. DNS, SunCalc, phishing...)" autocomplete="off">
+            <button class="btn btn-ghost btn-small search-clear hidden" type="button" id="courseSearchClear">Effacer</button>
+          </label>
+          <div class="chip-row" id="courseLevelFilters" role="group" aria-label="Filtrer les leçons par niveau"></div>
+          <div class="catalog-tools-row">
+            <button class="chip-btn" type="button" id="courseFavToggle" aria-pressed="false">★ Favoris uniquement</button>
+            <button class="chip-btn" type="button" id="methodAnchorBtn">Méthode &amp; sources</button>
+          </div>
+          <p class="search-info" id="courseSearchInfo" aria-live="polite"></p>
+        </section>
+
+        <div id="courseList" class="course-list">
+          <!-- injected by JS -->
+        </div>
+
+        <section class="panel how-panel">
+          <div class="section-head section-head-tight">
+            <div>
+              <p class="panel-kicker">Méthode</p>
+              <h2>Comment ça marche</h2>
+            </div>
+            <p class="section-sub">Un parcours simple pour apprendre, tester et progresser.</p>
+          </div>
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-step">1</span>
+              <h3>Lis le cours</h3>
+              <p>Chaque leçon est structurée : explications, points clés, erreurs fréquentes et mini-exercice corrigé.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-step">2</span>
+              <h3>Teste tes connaissances</h3>
+              <p>QCM en mode entraînement (correction immédiate) ou examen chronométré, avec révision ciblée de tes erreurs.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-step">3</span>
+              <h3>Pratique sur des cas réels</h3>
+              <p>Des enquêtes guidées pas à pas : pseudo, e-mail, domaine, infrastructure, image, géolocalisation.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-step">4</span>
+              <h3>Utilise les ressources pro</h3>
+              <p>Catalogue d'outils classés par usage et lexique pour retrouver chaque notion et travailler comme un analyste.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel checklists-panel" id="checklistsPanel">
+          <div class="section-head section-head-tight">
+            <div>
+              <p class="panel-kicker">Fiches méthodes</p>
+              <h2>Checklists imprimables</h2>
+            </div>
+            <p class="section-sub">Coche les étapes au fur et à mesure de ton travail, imprime la fiche, et garde-la près de toi sur le terrain ou dans tes enquêtes. Ta progression de cases est sauvegardée sur cet appareil.</p>
+          </div>
+          <div id="checklistGrid" class="checklist-grid">
+            <!-- injected by JS -->
+          </div>
+        </section>
+
+        <section class="panel method-panel" id="methodePanel">
+          <div class="section-head section-head-tight">
+            <div>
+              <p class="panel-kicker">Transparence</p>
+              <h2>Méthode, sources &amp; vérification</h2>
+            </div>
+            <p class="section-sub">Comment ce contenu est écrit, vérifié et limité.</p>
+          </div>
+          <div class="method-grid">
+            <article class="method-card">
+              <h3>Notre méthode d'écriture</h3>
+              <p>Chaque leçon suit la même trame professionnelle : objectif, explications, points clés, erreurs fréquentes et mini-exercice corrigé. Les questions et les cas pratiques sont relus pour la cohérence entre cours, correction et réponse attendue.</p>
+            </article>
+            <article class="method-card">
+              <h3>Sources privilégiées</h3>
+              <p>Documentation officielle des outils, registres et sources primaires (ICANN, registres d'entreprises, archives publiques), guides de référence des communautés d'investigation ouverte et publications institutionnelles. Aucune donnée issue d'une fuite ou d'un accès non autorisé n'est utilisée.</p>
+            </article>
+            <article class="method-card">
+              <h3>Vérification &amp; dates</h3>
+              <p>Les liens du catalogue d'outils sont revérifiés au chargement du catalogue : la pastille « Vérifié déc. 2026 » n'apparaît que si le lien répondait correctement à cette date. Les tarifs sont indiqués en « Gratuit », « Freemium » (version gratuite limitée) ou « Payant » — vérifie toujours la page de l'éditeur avant tout achat.</p>
+            </article>
+            <article class="method-card">
+              <h3>Limites &amp; cadre légal</h3>
+              <p>IntelLearn enseigne des méthodes applicables uniquement à des sources publiques ou avec une autorisation explicite. Pas de doxxing, de harcèlement, d'intrusion ni d'usage d'identifiants d'autrui. Les outils évoluent vite : en cas de doute sur une conduite à tenir, vérifie la loi applicable et documente tes sources.</p>
+            </article>
+          </div>
+          <p class="field-hint method-note">Une erreur, un lien mort, une imprécision ? Utilise le bouton « Signaler une erreur » sur la leçon, la question ou l'outil concerné : il génère un rapport prêt à copier ou à télécharger.</p>
+        </section>
+      </section>
+
+      <!-- PRATIQUE TAB -->
+      <section class="tab-panel hidden" id="tab-pratique" role="tabpanel" aria-labelledby="tab-pratique-tab">
+        <section class="panel practice-intro">
+          <div class="section-head section-head-tight">
+            <div>
+              <p class="panel-kicker">Cas pratiques</p>
+              <h2>Apprends à enquêter pas à pas</h2>
+            </div>
+            <p class="section-sub">Chaque cas suit une démarche professionnelle : indices → hypothèses → vérification → conclusion prudente.</p>
+          </div>
+          <div class="practice-filters" id="practiceFilters" role="group" aria-label="Filtrer les cas pratiques"></div>
+          <p class="search-info" id="practiceSummary" aria-live="polite"></p>
+        </section>
+        <div id="caseList" class="case-list"></div>
+      </section>
+
+      <!-- EXERCICES TAB -->
+      <section class="tab-panel hidden" id="tab-exercices" role="tabpanel" aria-labelledby="tab-exercices-tab">
+      <section class="modules-section">
+        <div class="section-head">
+          <div>
+            <p class="panel-kicker">Catégories</p>
+            <h2>Choisis un domaine</h2>
+          </div>
+          <p class="section-sub">Clique sur une catégorie pour filtrer les exercices.</p>
+        </div>
+
+        <div class="module-grid" id="moduleGrid">
+          <button class="module-card active" type="button" data-domain="all">
+            <div class="module-top">
+              <span class="module-icon">◈</span>
+              <span class="module-count" id="count-all">0</span>
+            </div>
+            <h3 class="module-title">TOUT</h3>
+            <p class="module-desc">Tous les domaines mélangés</p>
+            <span class="module-arrow">→</span>
+          </button>
+
+          <button class="module-card" type="button" data-domain="OSINT">
+            <div class="module-top">
+              <span class="module-icon">◎</span>
+              <span class="module-count" id="count-osint">0</span>
+            </div>
+            <h3 class="module-title">OSINT</h3>
+            <p class="module-desc">Sources ouvertes, recherche, vérification</p>
+            <span class="module-arrow">→</span>
+          </button>
+
+          <button class="module-card" type="button" data-domain="GEOINT">
+            <div class="module-top">
+              <span class="module-icon">◉</span>
+              <span class="module-count" id="count-geoint">0</span>
+            </div>
+            <h3 class="module-title">GEOINT</h3>
+            <p class="module-desc">Géolocalisation, imagerie, recoupement</p>
+            <span class="module-arrow">→</span>
+          </button>
+
+          <button class="module-card" type="button" data-domain="OPSEC">
+            <div class="module-top">
+              <span class="module-icon">◐</span>
+              <span class="module-count" id="count-opsec">0</span>
+            </div>
+            <h3 class="module-title">OPSEC</h3>
+            <p class="module-desc">Sécurité opérationnelle, anonymat, hygiène</p>
+            <span class="module-arrow">→</span>
+          </button>
+
+          <button class="module-card" type="button" data-domain="SOCMINT">
+            <div class="module-top">
+              <span class="module-icon">💬</span>
+              <span class="module-count" id="count-socmint">0</span>
+            </div>
+            <h3 class="module-title">SOCMINT</h3>
+            <p class="module-desc">Réseaux sociaux, footprints, pseudos</p>
+            <span class="module-tier-line" data-tier-line="SOCMINT">🔒 VIP · débloquer le module</span>
+            <span class="module-arrow">→</span>
+          </button>
+
+          <button class="module-card" type="button" data-domain="SOCIAL">
+            <div class="module-top">
+              <span class="module-icon">🎭</span>
+              <span class="module-count" id="count-social">0</span>
+            </div>
+            <h3 class="module-title">SOCIAL</h3>
+            <p class="module-desc">Ingénierie sociale, pretexting, phishing</p>
+            <span class="module-tier-line" data-tier-line="SOCIAL">🔒 Criminal · débloquer le module</span>
+            <span class="module-arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Setup -->
+      <section class="panel setup-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker" id="setupKicker">Configuration</p>
+            <h2 id="setupTitle">Prépare ta session</h2>
+          </div>
+          <div class="stats-mini" id="statsMini">
+            <span id="availableCount">0</span> questions disponibles
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <label class="field">
+            <span class="field-label" id="domainLabelText">Domaine</span>
+            <select id="domainSelect" class="input">
+              <option value="all">Tous les domaines</option>
+              <option value="OSINT">OSINT</option>
+              <option value="GEOINT">GEOINT</option>
+              <option value="OPSEC">OPSEC</option>
+            <option value="SOCMINT">SOCMINT (VIP)</option>
+            <option value="SOCIAL">Ingénierie Sociale (Criminal)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label" id="levelLabelText">Niveau</span>
+            <select id="levelSelect" class="input">
+              <option value="all">Tous les niveaux</option>
+              <option value="Débutant">Débutant</option>
+              <option value="Intermédiaire">Intermédiaire</option>
+              <option value="Avancé">Avancé</option>
+              <option value="Expert">Expert</option>
+            <option value="Red Team">Red Team (Pro)</option>
+            </select>
+          </label>
+
+          <div class="field field-mode">
+            <span class="field-label" id="modeLabelText">Mode</span>
+            <div class="mode-toggle" role="radiogroup" aria-label="Mode de quiz">
+              <label class="mode-option">
+                <input type="radio" name="mode" value="training" checked>
+                <span class="mode-option-ui">
+                  <strong id="trainingModeTitle">Entraînement</strong>
+                  <small id="trainingModeSub">Réponse après chaque exo</small>
+                </span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="mode" value="exam">
+                <span class="mode-option-ui">
+                  <strong id="examModeTitle">Examen</strong>
+                  <small id="examModeSub">Réponses à la fin</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <label class="field field-timer">
+            <span class="field-label">Chrono (examen)</span>
+            <select id="examTimerSelect" class="input">
+              <option value="0">Sans chrono</option>
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30">30 minutes</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="setup-actions">
+          <button id="startBtn" class="btn btn-primary">Commencer</button>
+          <button id="reviewMistakesBtn" class="btn btn-secondary hidden" type="button">Revoir mes erreurs</button>
+          <button id="shuffleBtn" class="btn btn-ghost" type="button">Mélanger l'ordre</button>
+          <p class="setup-note" id="setupNote">Les questions correspondent aux filtres sélectionnés.</p>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="panel quiz-panel" id="quizPanel" aria-live="polite">
+        <div class="quiz-top">
+          <div>
+            <p class="panel-kicker" id="sessionModeLabel">Session</p>
+            <h2 id="quizTitle">Prêt ?</h2>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="progressText">0 / 0</span>
+              <span id="scoreText" class="score-text"></span>
+              <span id="timerText" class="timer-text hidden"></span>
+            </div>
+            <div class="progress-bar" id="progressBar" role="progressbar" aria-label="Progression de la session" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizBody" class="quiz-body">
+          <div class="empty-state">
+            <div class="empty-icon">?</div>
+            <h3>Aucune session lancée</h3>
+            <p>Choisis un domaine, un niveau et un mode, puis clique sur <strong>Commencer</strong>.</p>
+          </div>
+        </div>
+
+        <div class="quiz-actions" id="quizActions"></div>
+      </section>
+
+      <!-- Results -->
+      <section class="panel results-panel hidden" id="resultsPanel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Résultats</p>
+            <h2 id="resultsTitle">Bilan de la session</h2>
+          </div>
+          <button id="restartBtn" class="btn btn-primary">Nouvelle session</button>
+        </div>
+
+        <div class="score-cards" id="scoreCards"></div>
+
+        <div class="review-block">
+          <div class="review-head">
+            <h3>Correction détaillée</h3>
+            <p id="reviewSubtitle">Revois chaque question, ta réponse et la bonne réponse.</p>
+          </div>
+          <div id="reviewList" class="review-list"></div>
+        </div>
+      </section>
+
+      </section>
+
+      <!-- PROGRESSION TAB -->
+      <section class="tab-panel hidden" id="tab-progression" role="tabpanel" aria-labelledby="tab-progression-tab">
+      <section class="panel progress-panel" id="progressPanel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Progression</p>
+            <h2>Ta progression</h2>
+          </div>
+          <div class="progress-actions">
+            <button id="exportProgressBtn" class="btn btn-ghost btn-small" type="button">Exporter</button>
+            <button id="exportPdfBtn" class="btn btn-ghost btn-small" type="button" title="Imprimer ou enregistrer en PDF">PDF</button>
+            <button id="importProgressBtn" class="btn btn-ghost btn-small" type="button">Importer</button>
+            <input id="importProgressInput" class="sr-only" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
+            <button id="dossierBtn" class="btn btn-ghost btn-small" type="button" aria-haspopup="dialog">🔒 Dossiers</button>
+            <button id="resetProgressBtn" class="btn btn-ghost btn-small" type="button">Réinitialiser</button>
+          </div>
+        </div>
+        <p class="progress-message" id="progressMessage" role="status" aria-live="polite"></p>
+
+        <div class="progress-overview" id="progressOverview">
+          <!-- injected by JS -->
+        </div>
+
+        <div class="daily-goal-card" id="dailyGoalCard">
+          <div class="daily-goal-top">
+            <div>
+              <p class="panel-kicker">Objectif du jour</p>
+              <h3 id="dailyGoalText">0 / 10 actions</h3>
+            </div>
+            <label class="daily-goal-target" for="dailyGoalSelect">
+              <span>Objectif</span>
+              <select id="dailyGoalSelect" class="input">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+              </select>
+            </label>
+          </div>
+          <div class="daily-goal-bar" id="dailyGoalBar" role="progressbar" aria-label="Objectif quotidien" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daily-goal-fill" id="dailyGoalFill"></div></div>
+          <p class="extras-text" id="dailyGoalHint">Chaque réponse, cours lu ou cas résolu compte pour ta série.</p>
+        </div>
+
+        <div class="progress-domains" id="progressDomains">
+          <!-- injected by JS -->
+        </div>
+
+        <div class="progress-extras">
+          <div class="extras-block" id="badgesBox">
+            <div class="extras-head">
+              <div>
+                <p class="panel-kicker">Badges</p>
+                <h3>Écussons débloqués</h3>
+              </div>
+              <span class="badge badge-domain" id="progressStreakSummary">Série : 0 jour</span>
+            </div>
+            <p class="extras-text" id="badgesSummary"></p>
+            <div class="badge-grid" id="progressBadges"></div>
+          </div>
+
+          <div class="extras-block" id="activityBox">
+            <div class="extras-head">
+              <div>
+                <p class="panel-kicker">Activité</p>
+                <h3>12 dernières semaines</h3>
+              </div>
+              <span class="activity-legend" aria-hidden="true">
+                <span class="activity-cell lvl0"></span><span class="activity-cell lvl1"></span><span class="activity-cell lvl2"></span><span class="activity-cell lvl3"></span><span class="activity-cell lvl4"></span>
+              </span>
+            </div>
+            <div class="activity-calendar" id="activityCalendar" role="img" aria-label="Calendrier d'activité des 12 dernières semaines"></div>
+            <p class="extras-text" id="activitySummary"></p>
+          </div>
+
+          <div class="mistakes-panel spaced-panel" id="spacedPanel">
+            <div>
+              <p class="panel-kicker">Répétition espacée</p>
+              <h3>À réviser aujourd'hui</h3>
+              <p class="mistakes-summary" id="spacedSummary">Réponds à des questions pour programmer tes révisions espacées (J+1, J+3, J+7, J+14).</p>
+            </div>
+            <button class="btn btn-secondary" type="button" id="startSpacedBtn" disabled>Réviser maintenant</button>
+          </div>
+        </div>
+
+        <div class="mistakes-panel" id="mistakesPanel">
+          <div>
+            <p class="panel-kicker">Révision ciblée</p>
+            <h3>Revoir mes erreurs</h3>
+            <p class="mistakes-summary" id="mistakesSummary">Aucune erreur enregistrée pour le moment.</p>
+          </div>
+          <button class="btn btn-secondary" type="button" id="reviewMistakesProgBtn" disabled>Réviser mes erreurs</button>
+        </div>
+      </section>
+      </section>
+
+      <!-- BOUTIQUE TAB -->
+      <section class="tab-panel hidden" id="tab-boutique" role="tabpanel" aria-labelledby="tab-boutique-tab">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Soutien &amp; Grades</p>
+              <h2>Grades &amp; soutien</h2>
+            </div>
+            <p class="section-sub" id="shopSub">OSINT, GEOINT et OPSEC restent gratuits. VIP débloque SOCMINT, Criminal ajoute SOCIAL et les dossiers chiffrés, Elite ajoute scripts, export Markdown et stats avancées (démo locale).</p>
+          </div>
+          <p class="field-hint shop-billing-note" id="shopBillingNote"></p>
+          <p class="field-hint shop-demo-note" id="shopDemoNote"></p>
+          <p class="field-hint shop-support-note" id="shopSupportNote"></p>
+          <div class="shop-grid" id="shopGrid">
+            <!-- injected by JS -->
+          </div>
+          <div class="shop-faq" id="shopFaq" aria-live="polite"><!-- injected by JS --></div>
+        </section>
+      </section>
+
+      <!-- PROFIL TAB -->
+      <section class="tab-panel hidden" id="tab-profil" role="tabpanel" aria-labelledby="tab-profil-tab">
+        <section class="panel profile-panel" id="profilePanel">
+          <div class="panel-header profile-head">
+            <div>
+              <p class="panel-kicker">Mon profil</p>
+              <h2>Profil public &amp; progression</h2>
+            </div>
+            <div class="profile-head-actions">
+              <span class="badge profile-status-badge" id="profileStatusBadge">Brouillon local</span>
+              <a class="btn btn-ghost btn-small" href="#/profils" id="openDirectoryLink">Annuaire public ↗</a>
+              <button class="btn btn-ghost btn-small" id="logoutBtnProfile" type="button">Déconnexion</button>
+            </div>
+          </div>
+          <p class="profile-intro">
+            Personnalise ta page publique : photo de profil, bannière, bio et liens. Ta progression agrégée
+            (score de préparation, leçons lues, cas résolus, questions maîtrisées) peut y être affichée pour que
+            les autres voient où tu en es. Aucune de tes réponses individuelles n'est publiée.
+          </p>
+          <p class="progress-message profile-message" id="profileMessage" role="status" aria-live="polite"></p>
+
+          <div class="profile-layout">
+            <form class="profile-form" id="profileForm" novalidate>
+              <div class="profile-media-grid">
+                <div class="media-field">
+                  <span class="field-label">Photo de profil</span>
+                  <div class="avatar-edit">
+                    <div class="avatar-preview-slot" id="profileAvatarPreview" aria-hidden="true"></div>
+                    <div class="media-actions">
+                      <label class="btn btn-secondary btn-small file-btn" for="avatarInput">Choisir une photo</label>
+                      <input id="avatarInput" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                      <button class="btn btn-ghost btn-small" type="button" id="avatarRemoveBtn">Retirer</button>
+                    </div>
+                  </div>
+                  <span class="field-hint">Recadrée en carré, optimisée automatiquement. JPG, PNG, WebP ou GIF (max 8 Mo).</span>
+                </div>
+                <div class="media-field">
+                  <span class="field-label">Bannière</span>
+                  <div class="banner-preview-slot" id="bannerPreview" aria-hidden="true"></div>
+                  <div class="media-actions">
+                    <label class="btn btn-secondary btn-small file-btn" for="bannerInput">Choisir une bannière</label>
+                    <input id="bannerInput" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                    <button class="btn btn-ghost btn-small" type="button" id="bannerRemoveBtn">Retirer</button>
+                  </div>
+                  <span class="field-hint">Format large type 2,5:1 (ex. 1500 × 600), optimisée automatiquement.</span>
+                </div>
+              </div>
+
+              <div class="profile-cosmetics">
+                <div class="profile-cosmetics-head">
+                  <span class="field-label">Cadre d'avatar &amp; badge de grade</span>
+                  <span class="field-hint" id="profileTierStatus"></span>
+                </div>
+                <div id="profileFrameOptions" class="frame-options" role="group" aria-label="Choix du cadre d'avatar"></div>
+                <span class="field-hint">Les cadres se débloquent avec ton grade local (démo). Le cadre et le badge sont enregistrés localement et publiés avec ton profil public.</span>
+              </div>
+
+              <div class="profile-fields-grid">
+                <label class="field">
+                  <span class="field-label">Nom affiché</span>
+                  <input id="profileDisplayName" class="input" type="text" maxlength="60" placeholder="ex: Camille, analyste OSINT" autocomplete="off">
+                </label>
+                <label class="field">
+                  <span class="field-label">Identifiant public (URL)</span>
+                  <div class="slug-input-wrap">
+                    <span class="slug-prefix" aria-hidden="true">#/u/</span>
+                    <input id="profileSlugInput" class="input" type="text" maxlength="24" placeholder="camille-osint" pattern="[a-z0-9][a-z0-9._-]{1,23}" autocomplete="off" spellcheck="false">
+                  </div>
+                  <span class="field-hint">2 à 24 caractères : minuscules, chiffres, point, tiret ou underscore.</span>
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label">Bio <span class="field-count" id="profileBioCount">0 / 400</span></span>
+                <textarea id="profileBio" class="input profile-textarea" rows="3" maxlength="400" placeholder="Quelques mots sur ton parcours, tes domaines préférés, tes objectifs..."></textarea>
+              </label>
+
+              <div class="profile-links-block">
+                <div class="profile-links-head">
+                  <span class="field-label">Liens (3 max.)</span>
+                  <button class="btn btn-ghost btn-small" type="button" id="profileAddLinkBtn">+ Ajouter un lien</button>
+                </div>
+                <div id="profileLinks" class="profile-links"></div>
+              </div>
+
+              <div class="profile-fields-grid">
+                <label class="field">
+                  <span class="field-label">Visibilité de la page</span>
+                  <select id="profileVisibility" class="input">
+                    <option value="public">Publique — visible dans l'annuaire</option>
+                    <option value="private">Privée — masquée du public et de l'annuaire</option>
+                  </select>
+                </label>
+                <label class="check-field" for="profileShowProgress">
+                  <input id="profileShowProgress" type="checkbox" checked>
+                  <span>
+                    <strong>Afficher ma progression</strong>
+                    <small>Score de préparation, leçons lues, cas résolus, questions maîtrisées et précision par domaine. Aucune réponse individuelle n'est publiée.</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="profile-form-actions">
+                <button class="btn btn-primary" type="submit" id="profileSaveBtn">Publier / mettre à jour</button>
+                <a class="btn btn-secondary" id="profileViewPublicBtn" href="#/profils">Voir ma page publique ↗</a>
+                <button class="btn btn-ghost" type="button" id="profileCopyLinkBtn">Copier le lien public</button>
+                <button class="btn btn-ghost" type="button" id="profileShareCardBtn">Télécharger ma carte (PNG)</button>
+                <button class="btn btn-ghost profile-danger" type="button" id="profileDeleteBtn">Supprimer mon profil public</button>
+              </div>
+              <p class="field-hint" id="profileTokenHint">Le code secret qui protège la modification de ton profil public reste stocké uniquement dans ce navigateur.</p>
+            </form>
+
+            <aside class="profile-preview-col" aria-label="Aperçu de la carte publique">
+              <p class="panel-kicker">Aperçu de la carte publique</p>
+              <div id="profilePreview" class="profile-preview"></div>
+            </aside>
+          </div>
+
+          <details class="profile-config" id="profileConfigBox">
+            <summary>Configuration Supabase <span class="profile-config-state" id="profileConfigState">Non configuré</span></summary>
+            <div class="profile-config-body">
+              <p class="field-hint">
+                Exécute une fois le script <code>supabase/schema.sql</code> dans <em>SQL Editor</em> de ton projet Supabase,
+                puis colle ici l'URL du projet et la clé <em>anon public</em> (<em>Project Settings → API</em>).
+                Tu peux aussi renseigner ces valeurs dans <code>supabase-config.js</code>.
+              </p>
+              <form id="profileConfigForm" class="profile-config-form" novalidate>
+                <label class="field">
+                  <span class="field-label">URL du projet Supabase</span>
+                  <input id="supabaseUrlInput" class="input" type="url" placeholder="https://xxxxx.supabase.co" autocomplete="off" spellcheck="false">
+                </label>
+                <label class="field">
+                  <span class="field-label">Clé anon (public)</span>
+                  <input id="supabaseAnonInput" class="input" type="text" placeholder="eyJhbGciOi..." autocomplete="off" spellcheck="false">
+                </label>
+                <div class="profile-config-actions">
+                  <button class="btn btn-secondary btn-small" type="button" id="supabaseTestBtn">Tester la connexion</button>
+                  <button class="btn btn-primary btn-small" type="submit" id="supabaseSaveBtn">Enregistrer la configuration</button>
+                  <button class="btn btn-ghost btn-small" type="button" id="supabaseClearBtn">Effacer</button>
+                </div>
+                <p class="progress-message profile-message" id="supabaseConfigMessage" role="status" aria-live="polite"></p>
+              </form>
+              <p class="field-hint">
+                Ces deux valeurs sont publiques par conception (envoyées au navigateur). N'utilise jamais la clé
+                <code>service_role</code> ici : elle contournerait les règles de sécurité.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <section class="panel community-panel" id="communityPanel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Communauté</p>
+              <h2>Profils publics &amp; progression</h2>
+            </div>
+            <div class="community-actions">
+              <input id="communitySearch" class="input community-search" type="search" placeholder="Rechercher un profil..." autocomplete="off" aria-label="Rechercher un profil public">
+              <button class="btn btn-ghost btn-small" type="button" id="communityRefreshBtn">Actualiser</button>
+            </div>
+          </div>
+          <p class="search-info" id="communityInfo" aria-live="polite"></p>
+          <div id="communityList" class="community-grid"></div>
+        </section>
+      </section>
+
+      <!-- OUTILS TAB -->
+      <section class="tab-panel hidden" id="tab-outils" role="tabpanel" aria-labelledby="tab-outils-tab">
+        <section class="panel tools-intro">
+          <div class="section-head section-head-tight">
+            <div>
+              <p class="panel-kicker">Ressources</p>
+              <h2>Catalogue d'outils OSINT / GEOINT / OPSEC</h2>
+            </div>
+            <p class="section-sub">Des outils concrets, classés par usage et par niveau. Les liens s'ouvrent dans un nouvel onglet.</p>
+          </div>
+          <div class="resource-controls">
+            <label class="search-box" for="toolsSearch">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="toolsSearch" class="input search-input" type="search" placeholder="Rechercher un outil, un usage (ex. domaine, image, IP...)" autocomplete="off">
+            </label>
+            <label class="field field-inline">
+              <span class="field-label">Domaine</span>
+              <select id="toolsDomainFilter" class="input">
+                <option value="all">Tous les domaines</option>
+                <option value="OSINT">OSINT</option>
+                <option value="IMINT">IMINT</option>
+                <option value="GEOINT">GEOINT</option>
+                <option value="OPSEC">OPSEC</option>
+              </select>
+            </label>
+            <button class="chip-btn tools-fav-toggle" type="button" id="toolsFavToggle" aria-pressed="false">★ Favoris uniquement</button>
+          </div>
+          <p class="search-info" id="toolsCount"></p>
+        </section>
+        <div id="toolList" class="tool-grid"></div>
+      </section>
+
+      <!-- SCRIPTS & MEMOS TAB -->
+      <section class="tab-panel hidden" id="tab-scripts">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Grade Elite</p>
+              <h2>Bibliothèque de Scripts & Fichiers OPSEC</h2>
+            </div>
+            <p class="section-sub">Télécharge ou copie des scripts d'automatisation OSINT et des templates de check-list OPSEC.</p>
+          </div>
+          <div class="scripts-grid" id="scriptsGrid">
+            <!-- injected by JS -->
+          </div>
+        </section>
+      </section>
+
+      <!-- LEXIQUE TAB -->
+      <section class="tab-panel hidden" id="tab-lexique" role="tabpanel" aria-labelledby="tab-lexique-tab">
+        <section class="panel glossary-intro">
+          <div class="section-head section-head-tight">
+            <div>
+              <p class="panel-kicker">Références</p>
+              <h2>Lexique de l'analyste</h2>
+            </div>
+            <p class="section-sub">Les termes essentiels pour comprendre les cours, les outils et les rapports.</p>
+          </div>
+          <div class="resource-controls">
+            <label class="search-box" for="glossarySearch">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="glossarySearch" class="input search-input" type="search" placeholder="Rechercher un terme ou une définition..." autocomplete="off">
+            </label>
+            <label class="field field-inline">
+              <span class="field-label">Domaine</span>
+              <select id="glossaryDomainFilter" class="input">
+                <option value="all">Tous les domaines</option>
+                <option value="OSINT">OSINT</option>
+                <option value="IMINT">IMINT</option>
+                <option value="GEOINT">GEOINT</option>
+                <option value="OPSEC">OPSEC</option>
+                <option value="SOCMINT">SOCMINT (VIP)</option>
+                <option value="SOCIAL">Ingénierie Sociale (Criminal)</option>
+              </select>
+            </label>
+          </div>
+          <p class="search-info" id="glossaryCount"></p>
+        </section>
+        <div id="glossaryList" class="glossary-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="lesson-reader hidden" id="lessonReader" aria-hidden="true">
+    <div class="lesson-reader-backdrop" id="lessonReaderBackdrop"></div>
+    <div class="lesson-reader-dialog" role="dialog" aria-modal="true" aria-labelledby="lessonReaderTitle" aria-describedby="lessonReaderMeta" tabindex="-1">
+      <div class="lesson-reader-head">
+        <div>
+          <p class="panel-kicker" id="lessonReaderKicker">Leçon</p>
+          <h2 id="lessonReaderTitle">Titre de la leçon</h2>
+          <p class="lesson-reader-meta" id="lessonReaderMeta"></p>
+        </div>
+        <div class="lesson-reader-head-actions">
+          <button class="btn btn-ghost btn-small fav-toggle-btn" type="button" id="lessonReaderFavBtn" aria-pressed="false" title="Ajouter aux favoris">★ Favori</button>
+          <button class="btn btn-ghost btn-small" type="button" id="lessonReaderReportBtn">Signaler une erreur</button>
+          <button class="btn btn-ghost btn-small" type="button" id="lessonReaderClose">Fermer</button>
+        </div>
+      </div>
+      <div class="lesson-reader-body" id="lessonReaderBody">
+        <!-- injected by JS -->
+      </div>
+      <div class="lesson-reader-footer">
+        <div class="lesson-reader-tools" id="lessonReaderTools"></div>
+        <div class="lesson-next-box" id="lessonNextBox"></div>
+        <label class="lesson-notes-field" for="lessonNotesInput">
+          <span class="field-label">Mes notes sur cette leçon <span class="field-hint lesson-notes-hint" id="lessonNotesHint">Enregistrées automatiquement sur cet appareil</span></span>
+          <textarea id="lessonNotesInput" class="input profile-textarea lesson-notes-input" rows="3" maxlength="2000" placeholder="Tes questions, exemples, points à revoir..."></textarea>
+        </label>
+        <div class="lesson-reader-actions">
+          <div class="lesson-reader-nav" role="group" aria-label="Naviguer entre les leçons">
+            <button class="btn btn-ghost btn-small" type="button" id="lessonReaderPrev">← Précédente</button>
+            <button class="btn btn-ghost btn-small" type="button" id="lessonReaderNext">Suivante →</button>
+          </div>
+          <button class="btn btn-ghost" type="button" id="lessonReaderToggleRead">Marquer comme lue</button>
+          <button class="btn btn-secondary" type="button" id="lessonReaderPractice">S'entraîner sur ce niveau</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECHERCHE GLOBALE (Ctrl+K) -->
+  <div class="overlay-modal hidden" id="globalSearchModal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-global-search></div>
+    <div class="overlay-dialog global-search-dialog" role="dialog" aria-modal="true" aria-labelledby="globalSearchTitle">
+      <div class="overlay-head">
+        <div>
+          <p class="panel-kicker">Recherche globale</p>
+          <h2 id="globalSearchTitle">Tout IntelLearn, en une recherche</h2>
+        </div>
+        <button class="btn btn-ghost btn-small" type="button" data-close-global-search>Fermer</button>
+      </div>
+      <label class="search-box global-search-box" for="globalSearchInput">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="globalSearchInput" class="input search-input" type="search" placeholder="Une leçon, un cas, un outil, un terme... (ex. SunCalc, DNS, exif)" autocomplete="off">
+      </label>
+      <p class="field-hint">Entrée pour ouvrir le premier résultat · Échap pour fermer</p>
+      <div id="globalSearchResults" class="global-search-results">
+        <p class="field-hint">Tape au moins 2 caractères pour lancer la recherche.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEST DE NIVEAU -->
+  <div class="overlay-modal hidden" id="placementModal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-placement></div>
+    <div class="overlay-dialog placement-dialog" role="dialog" aria-modal="true" aria-labelledby="placementTitle">
+      <div class="overlay-head">
+        <div>
+          <p class="panel-kicker">Test de niveau</p>
+          <h2 id="placementTitle">Trouve ton point de départ</h2>
+        </div>
+        <button class="btn btn-ghost btn-small" type="button" data-close-placement>Fermer</button>
+      </div>
+      <div id="placementBody">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCÈS MODULE / FONCTIONNALITÉ PREMIUM -->
+  <div class="overlay-modal hidden" id="paywallModal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-paywall></div>
+    <div class="overlay-dialog paywall-dialog" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+      <div class="overlay-head">
+        <div>
+          <p class="panel-kicker" id="paywallKicker">Débloquer</p>
+          <h2 id="paywallTitle">Premium</h2>
+        </div>
+        <button class="btn btn-ghost btn-small" type="button" data-close-paywall>Fermer</button>
+      </div>
+      <p id="paywallText" class="field-hint"></p>
+      <ul id="paywallPerks" class="paywall-perks"></ul>
+      <div class="overlay-actions">
+        <button class="btn btn-primary btn-small" type="button" id="paywallShopBtn">Voir les grades</button>
+        <button class="btn btn-ghost btn-small" type="button" data-close-paywall>Plus tard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMANDE D'UN GRADE -->
+  <div class="overlay-modal hidden" id="shopOrderModal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-shop-order></div>
+    <div class="overlay-dialog shop-order-dialog" role="dialog" aria-modal="true" aria-labelledby="shopOrderTitle">
+      <div class="overlay-head">
+        <div>
+          <p class="panel-kicker" id="shopOrderKicker">Commande</p>
+          <h2 id="shopOrderTitle">Grade</h2>
+        </div>
+        <button class="btn btn-ghost btn-small" type="button" data-close-shop-order>Fermer</button>
+      </div>
+      <p id="shopOrderPrice" class="shop-order-price"></p>
+      <p id="shopOrderModules" class="shop-order-modules"></p>
+      <p id="shopOrderId" class="shop-order-id"></p>
+      <p id="shopOrderNote" class="field-hint" role="status"></p>
+      <div class="overlay-actions">
+        <a class="btn btn-primary btn-small hidden" id="shopOrderLink" href="#" target="_blank" rel="noopener noreferrer">Commander ↗</a>
+        <a class="btn btn-ghost btn-small hidden" id="shopOrderDiscord" href="#" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <button class="btn btn-secondary btn-small" type="button" id="shopOrderCopy">Copier le message de commande</button>
+        <button class="btn btn-ghost btn-small hidden" type="button" id="shopOrderActivate">Activer (démo)</button>
+        <button class="btn btn-ghost btn-small" type="button" data-close-shop-order>Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÉTHODE & SOURCES -->
+  <div class="overlay-modal hidden" id="methodModal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-method></div>
+    <div class="overlay-dialog method-dialog" role="dialog" aria-modal="true" aria-labelledby="methodTitle">
+      <div class="overlay-head">
+        <div>
+          <p class="panel-kicker">Méthode &amp; sources</p>
+          <h2 id="methodTitle">Comment IntelLearn est construit</h2>
+        </div>
+        <button class="btn btn-ghost btn-small" type="button" data-close-method>Fermer</button>
+      </div>
+      <div class="method-body">
+        <p>Le parcours couvre cinq domaines : OSINT, GEOINT, OPSEC, SOCMINT et ingénierie sociale. Chaque leçon est associée à des cas pratiques corrigés et à des questions d'entraînement. OSINT, GEOINT et OPSEC sont gratuits ; SOCMINT est inclus dans VIP et ingénierie sociale dans Criminal (et Elite), selon le grade local.</p>
+        <p><strong>Cadre légal :</strong> les exercices reposent uniquement sur des sources publiques ou des scénarios fictifs. Aucune instruction ne vise l'intrusion, le doxxing ou l'usurpation d'identité.</p>
+        <p><strong>Sources :</strong> le contenu pédagogique est intégré au site (fichiers JavaScript locale). Aucune donnée personnelle n'est collectée par défaut : la progression reste dans le navigateur, sauf publication volontaire d'un profil via Supabase.</p>
+        <p><strong>Progression :</strong> sauvegarde locale par utilisateur, export/import JSON disponible dans l'onglet Progression, et publication optionnelle d'un agrégat anonymisé dans l'annuaire public.</p>
+        <p class="method-links">Ressources complémentaires : <a href="https://brachebin.vercel.app" target="_blank" rel="noopener noreferrer">BreacheBin ↗</a></p>
+      </div>
+      <div class="overlay-actions">
+        <button class="btn btn-secondary btn-small" type="button" data-close-method>J'ai compris</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNALER UNE ERREUR -->
+  <div class="overlay-modal hidden" id="reportModal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-report></div>
+    <div class="overlay-dialog report-dialog" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+      <div class="overlay-head">
+        <div>
+          <p class="panel-kicker">Signaler une erreur</p>
+          <h2 id="reportTitle">Aide-nous à corriger</h2>
+        </div>
+        <button class="btn btn-ghost btn-small" type="button" data-close-report>Fermer</button>
+      </div>
+      <p class="field-hint">IntelLearn fonctionne sans serveur pour les comptes locaux : ce rapport est généré sur ton appareil. Copie-le ou télécharge-le, puis envoie-le à l'équipe du site avec ton message habituel.</p>
+      <label class="field" for="reportText">
+        <span class="field-label">Rapport pré-rempli (modifiable)</span>
+        <textarea id="reportText" class="input profile-textarea report-textarea" rows="9"></textarea>
+      </label>
+      <p class="progress-message profile-message" id="reportMessage" role="status" aria-live="polite"></p>
+      <div class="overlay-actions">
+        <button class="btn btn-primary btn-small" type="button" id="reportCopyBtn">Copier le rapport</button>
+        <button class="btn btn-secondary btn-small" type="button" id="reportDownloadBtn">Télécharger (.txt)</button>
+        <button class="btn btn-ghost btn-small" type="button" data-close-report>Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOSSIERS D'ENQUÊTE CHIFFRÉS (local, AES-GCM) -->
+  <div class="overlay-modal hidden" id="dossierModal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-dossier></div>
+    <div class="overlay-dialog dossier-dialog" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+      <div class="overlay-head">
+        <div>
+          <p class="panel-kicker">Espace privé</p>
+          <h2 id="dossierTitle">Dossiers d'enquête chiffrés</h2>
+        </div>
+        <button class="btn btn-ghost btn-small" type="button" data-close-dossier>Fermer</button>
+      </div>
+      <p class="field-hint" id="dossierNote">Ton contenu est chiffré dans ce navigateur avec une clé dérivée de ton mot de passe (PBKDF2 + AES-GCM). IntelLearn ne connaît pas ce mot de passe : si tu le perds, le dossier est irrécupérable. Nécessite HTTPS ou localhost.</p>
+      <div class="dossier-layout">
+        <div class="dossier-side">
+          <p class="panel-kicker" id="dossierListLabel">Mes dossiers</p>
+          <div id="dossierList" class="dossier-list"></div>
+          <button class="btn btn-secondary btn-small btn-full" type="button" id="dossierNewBtn">+ Nouveau dossier</button>
+        </div>
+        <div class="dossier-main">
+          <label class="field" for="dossierTitleInput">
+            <span class="field-label" id="dossierTitleLabel">Titre du dossier</span>
+            <input id="dossierTitleInput" class="input" type="text" maxlength="80" placeholder="ex: Enquête domaine XYZ" autocomplete="off">
+          </label>
+          <label class="field" for="dossierPasswordInput">
+            <span class="field-label" id="dossierPasswordLabel">Mot de passe du dossier</span>
+            <input id="dossierPasswordInput" class="input" type="password" autocomplete="new-password" minlength="4">
+          </label>
+          <label class="field" for="dossierBodyInput">
+            <span class="field-label" id="dossierBodyLabel">Contenu (texte)</span>
+            <textarea id="dossierBodyInput" class="input profile-textarea" rows="10" placeholder="Notes, hypothèses, sources, horodatages..."></textarea>
+          </label>
+          <p class="progress-message profile-message" id="dossierMessage" role="status" aria-live="polite"></p>
+          <div class="overlay-actions">
+            <button class="btn btn-primary btn-small" type="button" id="dossierUnlockBtn">Déverrouiller</button>
+            <button class="btn btn-secondary btn-small" type="button" id="dossierSaveBtn">Chiffrer et enregistrer</button>
+            <button class="btn btn-ghost btn-small" type="button" id="dossierExportBtn" title="Déverrouille le dossier puis exporte-le en Markdown">Exporter .md</button>
+            <button class="btn btn-ghost btn-small" type="button" id="dossierDeleteBtn">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOURNAL DES NOUVEAUTÉS -->
+  <div class="overlay-modal hidden" id="changelogModal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-changelog></div>
+    <div class="overlay-dialog changelog-dialog" role="dialog" aria-modal="true" aria-labelledby="changelogTitle">
+      <div class="overlay-head">
+        <div>
+          <p class="panel-kicker">Journal de bord</p>
+          <h2 id="changelogTitle">Nouveautés IntelLearn</h2>
+        </div>
+        <button class="btn btn-ghost btn-small" type="button" data-close-changelog>Fermer</button>
+      </div>
+      <div id="changelogBody" class="changelog-body"></div>
+      <div class="overlay-actions">
+        <button class="btn btn-secondary btn-small" type="button" data-close-changelog>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rapport imprimable / PDF (-rempli par JS) -->
+  <div id="printReport" class="print-report" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="brand-text">Intel<span class="brand-dim">Learn</span></span> — projet d'apprentissage · <button class="footer-link footer-method-link" type="button" id="footerMethodLink">Méthode &amp; sources</button> · <button class="footer-link footer-changelog-link" type="button" id="footerChangelogLink">Nouveautés</button></p>
+      <p class="footer-muted">Entraînement OSINT / GEOINT / OPSEC • modules premium SOCMINT &amp; ingénierie sociale • usage légal et éthique • <a class="footer-link" href="https://brachebin.vercel.app" target="_blank" rel="noopener noreferrer">Ressources complémentaires : BreacheBin ↗</a></p>
+    </div>
+  </footer>
+
+  <!-- PUBLIC PROFILE / DIRECTORY VIEW (hash routing: #/u/<slug> ou #/profils) -->
+  <div class="public-view hidden" id="publicView">
+    <header class="public-topbar">
+      <div class="container public-topbar-inner">
+        <a class="brand" href="#" id="publicBrandHome" aria-label="IntelLearn — ouvrir l'application">
+          <span class="brand-mark">IL</span>
+          <span class="brand-text">Intel<span class="brand-dim">Learn</span></span>
+        </a>
+        <nav class="public-nav" aria-label="Navigation publique">
+          <a class="nav-link" href="#/profils" id="publicDirectoryLink">Profils publics</a>
+          <a class="btn btn-secondary btn-small" href="#" id="publicOpenAppBtn">Ouvrir l'application</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container public-main" id="publicMain" tabindex="-1">
+      <p class="public-loading" id="publicLoading">Chargement…</p>
+    </main>
+    <footer class="site-footer public-footer">
+      <div class="container footer-inner">
+        <p><span class="brand-text">Intel<span class="brand-dim">Learn</span></span> — profils publics &amp; progression</p>
+        <p class="footer-muted">Entraînement OSINT / GEOINT / OPSEC • modules premium SOCMINT &amp; ingénierie sociale • usage légal et éthique • <a class="footer-link" href="https://brachebin.vercel.app" target="_blank" rel="noopener noreferrer">Ressources complémentaires : BreacheBin ↗</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <script defer src="courses.min.js"></script>
+  <script defer src="caseStudies.min.js"></script>
+  <script defer src="translations.min.js"></script>
+  <script defer src="scriptsData.min.js"></script>
+  <script defer src="shopData.min.js"></script>
+  <script defer src="questions.min.js"></script>
+  <script defer src="tools.min.js"></script>
+  <script defer src="glossary.min.js"></script>
+  <script defer src="checklists.min.js"></script>
+  <script defer src="supabase-config.min.js"></script>
+  <script defer src="profile.min.js"></script>
+  <script defer src="app.min.js"></script>
+  <script>
+    // PWA : enregistrement du service worker uniquement en contexte sécurisé.
+    if ("serviceWorker" in navigator &&
+        (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-bar hidden" id="mobileBottomBar" aria-label="Navigation mobile">
+    <button class="mobile-bottom-tab" type="button" data-nav-tab="cours"><span class="tab-icon">📚</span><span class="mobile-tab-label">Catalogue</span></button>
+    <button class="mobile-bottom-tab" type="button" data-nav-tab="pratique"><span class="tab-icon">🎯</span><span class="mobile-tab-label">Pratique</span></button>
+    <button class="mobile-bottom-tab" type="button" data-nav-tab="exercices"><span class="tab-icon">📝</span><span class="mobile-tab-label">Exercices</span></button>
+    <button class="mobile-bottom-tab" type="button" data-nav-tab="outils"><span class="tab-icon">🛠️</span><span class="mobile-tab-label">Outils</span></button>
+    <button class="mobile-bottom-tab" type="button" data-nav-tab="lexique"><span class="tab-icon">📖</span><span class="mobile-tab-label">Lexique</span></button>
+    <button class="mobile-bottom-tab" type="button" data-nav-tab="scripts"><span class="tab-icon">💾</span><span class="mobile-tab-label">Scripts</span></button>
+    <button class="mobile-bottom-tab" type="button" data-nav-tab="progression"><span class="tab-icon">📈</span><span class="mobile-tab-label">Progression</span></button>
+    <button class="mobile-bottom-tab" type="button" data-nav-tab="boutique"><span class="tab-icon">💎</span><span class="mobile-tab-label">Grades</span></button>
+    <button class="mobile-bottom-tab" type="button" data-nav-tab="profil"><span class="tab-icon">👤</span><span class="mobile-tab-label">Profil</span></button>
+  </nav>
+
+</body>
+</html>
