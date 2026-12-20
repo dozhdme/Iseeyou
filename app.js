@@ -135,6 +135,45 @@
   const SESSION_KEY = "intel-learn-current-user";
   const PROGRESS_PREFIX = "intel-learn-progress:";
 
+  // ---------- Toasts ----------
+  let toastContainer = null;
+
+  function showToast(message, type = "info", duration = 5000) {
+    if (!toastContainer) {
+      toastContainer = document.createElement("div");
+      toastContainer.className = "toast-container";
+      document.body.appendChild(toastContainer);
+    }
+
+    const toast = document.createElement("div");
+    toast.className = `toast toast-${type}`;
+    
+    let icon = "ℹ️";
+    if (type === "success") icon = "✅";
+    if (type === "error") icon = "❌";
+    if (type === "warn") icon = "⚠️";
+
+    toast.innerHTML = `
+      <span class="toast-icon">${icon}</span>
+      <div class="toast-content">${escapeHtml(message)}</div>
+    `;
+
+    toastContainer.appendChild(toast);
+
+    // Remove toast after duration
+    setTimeout(() => {
+      toast.classList.add("toast-out");
+      setTimeout(() => toast.remove(), 300);
+    }, duration);
+  }
+
+  function escapeHtml(text) {
+    if (typeof text !== "string") return "";
+    const p = document.createElement("p");
+    p.textContent = text;
+    return p.innerHTML;
+  }
+
   // ---------- DOM ----------
   const authPanel = document.getElementById("authPanel");
   const appContent = document.getElementById("appContent");
@@ -995,6 +1034,7 @@
     progressMessage.textContent = text || "";
     progressMessage.classList.toggle("is-error", tone === "error");
     progressMessage.classList.toggle("is-success", tone === "success");
+    if (text) showToast(text, tone === "error" ? "error" : tone === "success" ? "success" : "info");
   }
 
   function exportProgress() {
@@ -1017,7 +1057,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setProgressMessage("Progression exportée au format JSON. Conserve ce fichier en lieu sûr : il contient ton historique.", "success");
+    showToast(getStoredLang() === "fr" ? "Progression exportée au format JSON." : "Progress exported as JSON.", "success");
   }
 
   function sanitizeImportedProgress(raw, username) {
@@ -3351,6 +3391,7 @@
 
         setCurrentUsername(username);
         showApp(username);
+        showToast(getStoredLang() === "fr" ? `Ravi de vous revoir, ${username} !` : `Welcome back, ${username}!`, "success");
         // clear password field after login
         passwordInput.value = "";
       } catch (err) {
